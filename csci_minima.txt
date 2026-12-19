@@ -1,0 +1,6 @@
+csci.start
+uart.print.enable	0
+ro.weibu.brightness.disable_gamma	1
+lcm.driver.name	m867y_jd9365da_jl_m80n013p21wx_wxga
+lk_lcm_brightness	100
+csci.end
