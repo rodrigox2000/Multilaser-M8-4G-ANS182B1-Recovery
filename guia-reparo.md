@@ -235,7 +235,7 @@ python .\reconstruir_csci.py
 
 A instalação que voltou a iniciar já estava na memória. O reparo acrescentou a configuração do painel. A restauração de uma memória apagada exigiria validar o mapa de partições, a inicialização, a compatibilidade de cada componente e a configuração específica da unidade. Essa restauração completa não foi ensaiada.
 
-Os dois arquivos de referência da revisão B.3 são independentes. Eles não são partes numeradas de um mesmo ZIP. Para estudar o conjunto, baixe ambos, confira o SHA-256 e extraia cada um em uma pasta separada, mantendo o pacote de reparo em uma terceira pasta. Assim os manifestos com o mesmo nome não se sobrescrevem.
+O [relatório da versão 1.1.0](leitura-pos-reparo.md) descreve a leitura do sistema funcional e o pacote 7z. Os dois arquivos de referência da revisão B.3 abaixo pertencem à versão 1.0.0 e são independentes. Eles não são partes numeradas de um mesmo ZIP. Para estudar o conjunto, baixe ambos, confira o SHA-256 e extraia cada um em uma pasta separada, mantendo o pacote de reparo em uma terceira pasta. Assim os manifestos com o mesmo nome não se sobrescrevem.
 
 - `ML-SO0AB-sistema-B3.zip` contém `super.bin` com as partições dinâmicas do Android 13, incluindo `system`, `product` e `vendor`. Para extraí-lo, use um descompactador com suporte a ZIP64 e um volume compatível com arquivos maiores que 4 GB. Reserve ao menos 5,7 GB adicionais.
 - `ML-SO0AB-inicializacao-B3.zip` contém 14 imagens com dados, incluindo componentes de partida do conjunto A, o modem e a leitura da região BOOT1. O arquivo `preloader.bin` é uma leitura bruta dessa região. Não o selecione como atualização de outro tablet.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Multilaser M8 4G · Recuperação da ANS182B.1 com tela P21WX</title>
-<meta name="description" content="Reparo documentado do tablet ML-SO0AB com a partição csci vazia. Imagem de 1 MiB, diagnóstico, verificador local e guia técnico em português.">
+<meta name="description" content="Reparo documentado do tablet ML-SO0AB com a partição csci vazia. Firmware Android 13 pós-reparo, imagem da csci e tutorial em português para a placa ANS182B.1 e tela P21WX-M30.">
 <style>
 :root{--ink:#102937;--bg:#f5f7f5;--green:#006b58;--mint:#c5f6e7;--ln:#ccd8d7;--sub:#425e6b;--mono:Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:17px/1.62 'Segoe UI',system-ui,sans-serif}html{scroll-behavior:smooth;scroll-padding-top:24px}a{color:var(--green);text-underline-offset:4px}a:hover{color:#003e36}button,a,input{touch-action:manipulation}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb7600;outline-offset:4px}.wrap{width:min(1160px,90%);margin:auto}nav,.brand,.links,.actions,.row,.meta{display:flex;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;min-height:82px;gap:14px;border-bottom:1px solid var(--ln)}nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}.brand{font-size:18px;letter-spacing:-.4px;gap:10px}.links{gap:27px}.links a:hover{text-decoration:underline}header{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:5%;padding:65px 0 54px}.art svg{display:block;width:100%;height:auto}.eyebrow,.sectionno{color:var(--green);font:700 13px/1.35 var(--mono);letter-spacing:.095em;text-transform:uppercase}.eyebrow{display:flex;gap:10px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,4.65vw,66px);letter-spacing:-.057em;font-weight:710;line-height:1.055;margin:20px 0}p{color:var(--sub)}header p{font-size:19px;max-width:54ch}b,strong{color:var(--ink)}.actions{gap:16px 23px;margin-top:26px}.btn{border:1px solid var(--green);color:white;background:var(--green);font-size:16px;line-height:1.3;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:8px;font-weight:650;text-decoration:none;transition:.15s}.btn:hover{background:#004d3f;color:white}.btn.light{color:var(--green);background:white;border-color:var(--ln)}.btn.light:hover{background:#e5f8f1;border-color:var(--green)}.txt{font-size:16px;font-weight:650}.meta{margin-top:19px;gap:9px;font-size:14px;color:var(--sub)}.meta svg{color:var(--green)}
@@ -19,6 +19,16 @@ details{background:white;border:1px solid var(--ln);border-radius:10px;margin:12
 @media print{.links,.actions,.filepick,.copy,#verificador,footer,.skip{display:none}header,.split,.files{display:block}.art{width:45%}section,header{padding:16px 0}body{background:white;font-size:11pt}details{border:0}article{max-width:none}pre{color:var(--ink);background:white}h3,summary{break-after:avoid}}
 .reference{max-width:none;margin:26px 0 0;border-top:1px solid var(--ln);padding:26px 0 0}.reference h3{font-size:22px}.reference li{overflow-wrap:anywhere}.reference ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.reference li{background:#e9f0ee;padding:16px 22px;border-radius:10px;font-size:15px;line-height:1.65}.reference li a{display:block;font-size:16px}.reference li code{padding:0}.reference li::first-line{color:var(--green)}.guide-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:20px}.guide-head p{max-width:72ch}.reference li .hashlabel{font-size:13px}.facts b{overflow-wrap:anywhere}
 @media(max-width:760px){.reference ul{grid-template-columns:1fr;gap:6px}.facts div:nth-child(3){padding-left:0}.wrap{max-width:100%}.links{row-gap:8px}.reference li{padding:16px}.links a{font-size:13px}.guide-head .copy{align-self:flex-start}.files,.paper,header>div{min-width:0}.row{gap:6px}}
+
+.fw{display:grid;grid-template-columns:1fr .9fr;gap:36px;background:#112e3b;padding:36px;border-radius:16px;color:#fff;margin:0 0 30px;align-items:center}
+.fw p{color:#e2edf0}.fw h3{font-size:clamp(25px,2.3vw,33px);letter-spacing:-.03em;margin:10px 0 15px}.fw .eyebrow,.fw a:not(.btn){color:#9bf2d7}
+.fw .btn{color:var(--ink);background:#98f0d1;border:0;margin-bottom:13px}.fw .btn:hover{background:#ccf8e7}.fw a:not(.btn):hover{color:white}
+.fw>div{min-width:0}.fw .subcopy{margin:14px 0 0;font-size:15px}.fw .hash{background:#0b222d;color:#dcebed;border:1px solid #33515c;margin:10px 0 0;font-size:14px}.fw .hash span{display:block;max-width:32ch;user-select:all}.fw .hash header{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0;margin:0}.fw .hash button{color:#9bf2d7;font:600 13px 'Segoe UI',sans-serif;padding:0 0 5px 0}
+.fw .hash b{font:600 12px 'Segoe UI',sans-serif;letter-spacing:.08em;color:#92c5cd;display:block;margin-bottom:6px}.fw .fwlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+#firmware table{font-variant-numeric:tabular-nums}#firmware td:last-child{text-align:right}#firmware th:last-child{text-align:right}
+.fw .ver{background:#244a55;color:#b8efdf;border-radius:6px;padding:3px 7px}.ref-inv{margin-top:22px}.ref-inv+h3{margin-top:32px}
+@media(max-width:870px){.fw{grid-template-columns:1fr;gap:20px;padding:23px}.fw .btn{padding:13px 14px}.fw .hash{font-size:13px}}
+@media print{.fw{display:block;background:white;padding:5px;color:#102937}.fw p,.fw .eyebrow,.fw a:not(.btn){color:#102937}.fw .btn{display:none}}
 </style>
 </head>
 <body id="inicio">
@@ -30,11 +40,11 @@ details{background:white;border:1px solid var(--ln);border-radius:10px;margin:12
 </nav>
 <main id="principal">
 <header><div>
-<div class="eyebrow"><span class="dot"></span>Relato de reparo · ML-SO0AB</div>
+<div class="eyebrow"><span class="dot"></span>ML-SO0AB · Projeto comunitário</div>
 <h1>Recuperação do<br>Multilaser M8 4G</h1>
-<p>O tablet voltou a ligar após a restauração de <b>1 MiB</b> na partição <code>csci</code>. A instalação do Android foi preservada.</p>
-<div class="actions"><a class="btn" href="M8-P21WX-reparo.zip" download="M8-P21WX-reparo.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar pacote de reparo</a><a class="txt" href="#guia">Ler o tutorial ↓</a></div>
-<div class="meta">Testado em uma unidade com placa B.1 e painel P21WX.</div>
+<p>O tablet voltou a ligar após a restauração de <b>1&nbsp;MiB</b> na partição <code>csci</code>. A instalação do Android foi preservada.</p>
+<div class="actions"><a class="btn" href="M8-P21WX-reparo.zip" download="M8-P21WX-reparo.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar reparo da csci</a><a class="txt" href="#firmware">Firmware v1.1.0 ↓</a></div>
+<div class="meta">Reparo testado em uma unidade com placa B.1 e painel P21WX.</div>
 </div><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none" role="img" aria-labelledby="titulo">
 <title id="titulo">Esquema ilustrativo de um tablet de 8 polegadas com o painel P21WX destacado</title>
 <defs>
@@ -83,7 +93,7 @@ details{background:white;border:1px solid var(--ln);border-radius:10px;margin:12
 <div class="notice"><b>Se a sua csci contém dados, pare.</b> Guarde uma cópia integral e investigue outra causa. Esta imagem contém apenas quatro campos de configuração.</div></div>
 <ol class="checks"><li><b>Confira a placa e a tela.</b>O código P21WX correspondeu a um único driver presente no carregador de inicialização desta unidade.</li><li><b>Verifique a partição inteira.</b>As leituras mostraram 1.048.576 bytes zerados. Os sete registros de partida terminavam na preparação da configuração.</li><li><b>Preserve o que já funciona.</b>O Android passou nos testes de integridade. A intervenção ficou restrita à <code>csci</code>, sem formatação.</li></ol>
 </section>
-<section id="arquivos"><div class="sectionno">02 / Downloads</div><h2>Arquivos do reparo</h2>
+<section id="arquivos"><div class="sectionno">02 / Reparo</div><h2>Arquivos do reparo</h2>
 <p>A imagem binária contém 150 bytes de texto, seguidos de zeros até completar 1 MiB. O arquivo de texto serve para inspeção.</p>
 <div class="files"><div class="paper"><h3>Configuração aplicada</h3>
 <div class="row"><a href="csci_minima.bin" download>csci_minima.bin ↓</a><span>1 MiB</span></div>
@@ -95,7 +105,39 @@ details{background:white;border:1px solid var(--ln);border-radius:10px;margin:12
 <button class="filepick" type="button" id="box"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#006b58" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12l8 8v18H6zM18 3v8h8M11 19l4 4 6-7"/></svg><b>Escolher arquivo .bin</b><span class="small">ou arrastar o arquivo para cá</span></button>
 <input id="file" type="file" hidden accept=".bin"><output class="result" id="feedback" aria-live="polite">O teste confere o tamanho e o SHA-256. A compatibilidade da tela precisa ser verificada à parte.</output>
 <noscript>Ative o JavaScript para usar o verificador ou confira o SHA-256 pelo PowerShell conforme o guia.</noscript></div></div>
-<article id="firmware" class="reference"><h3>Imagens de referência da revisão B.3</h3>
+</section>
+<section id="firmware">
+<div class="sectionno">03 / Firmware</div><h2>Sistema lido após o reparo</h2>
+<div class="fw">
+<div>
+<div class="eyebrow"><span class="ver">v1.1.0</span> Android 13 · 19/12/2026</div>
+<h3>16 imagens em um só arquivo</h3>
+<p>O sistema, os componentes de inicialização e a configuração de tela foram lidos novamente depois que o proprietário confirmou o funcionamento do tablet.</p>
+<p class="subcopy">Placa ANS182B.1 · Tela P21WX-M30<br>Versão SO0AB_GOV.V2_20260206</p>
+</div>
+<div>
+<a class="btn" href="https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.1.0/ML-SO0AB-ANS182B1-P21WX-Android13-v1.1.0.7z">↓ Baixar firmware · 1,65 GB</a>
+<div class="fwlinks"><a href="https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.1.0/INVENTARIO.csv">Inventário CSV</a><a href="https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/tag/v1.1.0">Ver versão no GitHub ↗</a></div>
+<div class="hash"><header><b>SHA-256 DO PACOTE .7Z</b><button class="copy" type="button" id="copiar-fw" hidden>Copiar</button></header><span id="sha-fw">d4b744407674044d1c777f28c59c3562772b415189b87fdc8b00dbf75a53e192</span></div>
+</div></div>
+<p>As 15 imagens de referência têm os mesmos hashes da primeira publicação. A 16ª é a <code>csci</code> de 1 MiB que recuperou a tela. Se você só precisa investigar a configuração zerada, <a href="#arquivos">baixe o pacote de reparo</a>.</p>
+<div class="notice"><b>A reinstalação completa não foi testada.</b> Este pacote reúne o sistema da B.3 encontrado na placa B.1 e a configuração recuperada do painel. Não é uma ROM original de fábrica. Não formate o tablet para usá-lo.</div>
+<details class="ref-inv"><summary>Como extrair e conferir o firmware</summary><article>
+<ol>
+<li>Baixe o arquivo <code>.7z</code> e abra o PowerShell na pasta de downloads. Antes de extrair, confira o SHA-256 com o valor publicado acima.</li>
+</ol>
+<pre><code>Get-FileHash -LiteralPath '.\ML-SO0AB-ANS182B1-P21WX-Android13-v1.1.0.7z' -Algorithm SHA256</code></pre>
+<ol start="2">
+<li>Se o valor coincidir, extraia para uma pasta nova com um descompactador compatível com 7z. Reserve pelo menos 6 GB livres além do download. Use um volume como NTFS ou exFAT, pois <code>super.bin</code> tem mais de 4 GB.</li>
+<li>Leia <code>LEIA-ME.txt</code>. O inventário traz os 16 tamanhos e hashes. O manifesto <code>SHA256SUMS.txt</code> também cobre os documentos e o mapa parcial de partições.</li>
+<li>Dentro da pasta extraída, confira a configuração de tela. O resultado deve ser igual ao SHA-256 da <code>csci_minima.bin</code> na seção de reparo.</li>
+</ol>
+<pre><code>Get-FileHash -LiteralPath '.\firmware\csci.bin' -Algorithm SHA256</code></pre>
+<p>O mapa <em>scatter</em> da pasta <code>firmware</code> tem todas as entradas de gravação desativadas. A cópia de BOOT1 fica separada para análise. Não é um arquivo de atualização do preloader.</p>
+</article></details>
+<details><summary>Conferir as 16 imagens e os tamanhos</summary><article><p>O total das imagens descompactadas é de 5.854.199.808 bytes. A região BOOT1 foi preservada uma vez, pois as duas regiões de inicialização coincidem.</p>
+<table><thead><tr><th>Imagem</th><th>Função</th><th>Bytes</th></tr></thead><tbody><tr><td><code>BOOT1_bruto.bin</code></td><td>Cópia bruta de inicialização</td><td>4.194.304</td></tr><tr><td><code>csci.bin</code></td><td>Configuração do painel</td><td>1.048.576</td></tr><tr><td><code>logo.bin</code></td><td>Logotipo de partida</td><td>10.485.760</td></tr><tr><td><code>md1img_a.bin</code></td><td>Modem</td><td>104.857.600</td></tr><tr><td><code>spmfw_a.bin</code></td><td>Controle de energia</td><td>1.048.576</td></tr><tr><td><code>scp_a.bin</code></td><td>Coprocessador de sensores</td><td>1.048.576</td></tr><tr><td><code>sspm_a.bin</code></td><td>Firmware auxiliar GZ</td><td>1.048.576</td></tr><tr><td><code>gz_a.bin</code></td><td>Gerenciamento de energia SSPM</td><td>16.777.216</td></tr><tr><td><code>lk_a.bin</code></td><td>Carregador de inicialização</td><td>3.145.728</td></tr><tr><td><code>boot_a.bin</code></td><td>Kernel e ambiente de partida</td><td>33.554.432</td></tr><tr><td><code>dtbo_a.bin</code></td><td>Configuração do hardware</td><td>8.388.608</td></tr><tr><td><code>tee_a.bin</code></td><td>Ambiente de execução confiável</td><td>5.242.880</td></tr><tr><td><code>vbmeta_a.bin</code></td><td>Verificação de inicialização</td><td>8.388.608</td></tr><tr><td><code>vbmeta_system_a.bin</code></td><td>Verificação do sistema</td><td>8.388.608</td></tr><tr><td><code>vbmeta_vendor_a.bin</code></td><td>Verificação do fornecedor</td><td>9.437.184</td></tr><tr><td><code>super.bin</code></td><td>Partições dinâmicas do Android</td><td>5.637.144.576</td></tr></tbody></table></article></details>
+<article class="reference" id="arquivos-b3"><h3>Versão anterior · Referência B.3</h3>
 <p>Arquivos preservados antes do reparo. São uma cópia parcial do sistema encontrado, sem imagens vazias, tabelas GPT, partições pessoais, identificadores de rede ou configuração anterior do tablet. Não são uma ROM de fábrica da placa B.1 e não incluem instalador. A gravação em conjunto não foi testada. Quem busca apenas a correção da tela precisa somente do pacote de reparo.</p>
 <ul>
 <li>
@@ -107,7 +149,7 @@ details{background:white;border:1px solid var(--ln);border-radius:10px;margin:12
 </ul>
 <p><a href="https://www.reddit.com/r/AssistenciaTecnica/comments/1vy11xz/resolvido_hard_brick_no_multilaser_m8_4g_mlso0ab/">Discussão da comunidade sobre a versão B.3</a>.</p></article>
 </section>
-<section id="guia"><div class="sectionno">03 / Procedimento</div><h2>Guia técnico de recuperação</h2>
+<section id="guia"><div class="sectionno">04 / Procedimento</div><h2>Guia técnico de recuperação</h2>
 <div class="guide-head"><p>Do diagnóstico ao teste final em dez etapas. Os endereços registrados valem somente para o aparelho deste relato.</p><button class="copy" id="abrir" type="button" hidden>Expandir guia</button></div>
 <details open><summary>O que identifica a unidade</summary><article><table>
 <thead>
@@ -399,7 +441,7 @@ $original.Hash -eq $relida.Hash
 <pre><code class="language-powershell">python .\reconstruir_csci.py
 (Get-FileHash .\csci_reconstruida.bin -Algorithm SHA256).Hash
 </code></pre></article></details><details><summary>O que se sabe sobre a ROM</summary><article><p>A instalação que voltou a iniciar já estava na memória. O reparo acrescentou a configuração do painel. A restauração de uma memória apagada exigiria validar o mapa de partições, a inicialização, a compatibilidade de cada componente e a configuração específica da unidade. Essa restauração completa não foi ensaiada.</p>
-<p>Os dois arquivos de referência da revisão B.3 são independentes. Eles não são partes numeradas de um mesmo ZIP. Para estudar o conjunto, baixe ambos, confira o SHA-256 e extraia cada um em uma pasta separada, mantendo o pacote de reparo em uma terceira pasta. Assim os manifestos com o mesmo nome não se sobrescrevem.</p>
+<p>Para consultar a leitura após o reparo, veja o <a href="#firmware">arquivo único da versão 1.1.0</a>. Os dois arquivos de referência da revisão B.3 são independentes e pertencem à versão 1.0.0. Eles não são partes numeradas de um mesmo ZIP. Para estudar o conjunto, baixe ambos, confira o SHA-256 e extraia cada um em uma pasta separada, mantendo o pacote de reparo em uma terceira pasta. Assim os manifestos com o mesmo nome não se sobrescrevem.</p>
 <ul>
 <li><code>ML-SO0AB-sistema-B3.zip</code> contém <code>super.bin</code> com as partições dinâmicas do Android 13, incluindo <code>system</code>, <code>product</code> e <code>vendor</code>. Para extraí-lo, use um descompactador com suporte a ZIP64 e um volume compatível com arquivos maiores que 4 GB. Reserve ao menos 5,7 GB adicionais.</li>
 <li><code>ML-SO0AB-inicializacao-B3.zip</code> contém 14 imagens com dados, incluindo componentes de partida do conjunto A, o modem e a leitura da região BOOT1. O arquivo <code>preloader.bin</code> é uma leitura bruta dessa região. Não o selecione como atualização de outro tablet.</li>
@@ -436,11 +478,12 @@ async function check(f){
 box.onclick=()=>$('file').click();$('file').onchange=e=>{check(e.target.files[0]);e.target.value=''};
 box.ondragover=e=>{e.preventDefault();box.classList.add('drag')};box.ondragleave=()=>box.classList.remove('drag');box.ondrop=e=>{e.preventDefault();box.classList.remove('drag');check(e.dataTransfer.files[0])};
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(expected);$('copiar').textContent='SHA-256 copiado'}catch{const range=document.createRange();range.selectNodeContents($('digest'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$('copiar').textContent='Texto selecionado. Use Ctrl+C ou o menu Copiar.'}};
-const panels=[...document.querySelectorAll('details')];let prior=[];
+$('copiar-fw').hidden=false;$('copiar-fw').onclick=async()=>{const node=$('sha-fw');try{await navigator.clipboard.writeText(node.textContent);$('copiar-fw').textContent='Copiado'}catch{const rg=document.createRange();rg.selectNodeContents(node);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);$('copiar-fw').textContent='Selecionado'}};
+const panels=[...document.querySelectorAll('#guia details')];let prior=[];const forPrint=[...document.querySelectorAll("details")];
 const allOpen=()=>panels.every(p=>p.open),syncToggle=()=>{$('abrir').textContent=allOpen()?'Recolher guia':'Expandir guia'};
 $('abrir').hidden=false;$('abrir').onclick=()=>{const open=!allOpen();panels.forEach(p=>p.open=open);syncToggle()};panels.forEach(p=>p.addEventListener('toggle',syncToggle));
-window.addEventListener('beforeprint',()=>{prior=panels.map(x=>x.open);panels.forEach(x=>x.open=true)});
-window.addEventListener('afterprint',()=>panels.forEach((x,i)=>x.open=prior[i]));
+window.addEventListener('beforeprint',()=>{prior=forPrint.map(x=>x.open);forPrint.forEach(x=>x.open=true)});
+window.addEventListener('afterprint',()=>forPrint.forEach((x,i)=>x.open=prior[i]));
 
 </script>
 </body></html>

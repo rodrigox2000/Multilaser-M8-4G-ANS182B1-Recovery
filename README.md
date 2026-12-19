@@ -7,6 +7,20 @@
 > [!WARNING]
 > Testado em uma única unidade. A imagem só é pertinente quando a partição `csci` estiver integralmente zerada e a placa, a tela e o driver forem compatíveis. Preserve uma cópia da própria unidade. Se houver dados na partição, não os sobrescreva. A gravação incorreta pode impedir o aparelho de ligar.
 
+## Firmware do tablet em funcionamento · v1.1.0
+
+**[Firmware pós-reparo · 7z · 1,65 GB](https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.1.0/ML-SO0AB-ANS182B1-P21WX-Android13-v1.1.0.7z)** · [Inventário das 16 imagens](https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.1.0/INVENTARIO.csv) · [Todos os arquivos da versão](https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/tag/v1.1.0)
+
+Após o teste do Android, uma nova leitura confirmou as 15 imagens já publicadas e a configuração `csci` corrigida. O pacote reúne as 16 imagens, um mapa parcial com todas as opções de gravação desativadas, um manifesto SHA-256 e o guia offline. O arquivo `BOOT1_bruto.bin` foi mantido à parte para comparação.
+
+**SHA-256 do pacote 7z**
+
+`d4b744407674044d1c777f28c59c3562772b415189b87fdc8b00dbf75a53e192`
+
+O aparelho usava o sistema da B.3 na placa B.1. A configuração da tela foi reconstruída. Este conjunto não é a ROM original de fábrica. Não foi testada uma restauração em memória vazia. Se o tablet já inicia, guarde o arquivo sem regravá-lo.
+
+Consulte o [relatório pós-reparo](leitura-pos-reparo.md) para ver o conteúdo, os testes e os limites desta versão.
+
 ## O que aconteceu
 
 Uma tentativa de instalar o sistema da placa B.3 em uma B.1 deixou o tablet sem imagem nem vibração. A interface MediaTek ainda respondia. Os sete registros de partida disponíveis terminavam na preparação da `csci`, e a leitura confirmou que toda a partição estava vazia.
@@ -52,7 +66,7 @@ A configuração seleciona um driver que já existia no aparelho. Não inclui pa
 3. Confira o SHA-256 e siga o [guia técnico](guia-reparo.md) com uma assistência capacitada.
 4. Releia a área após a gravação e compare o resultado. Teste o sistema e a tela.
 
-## Imagens de referência da revisão B.3
+## Publicação anterior · Referência B.3 · v1.0.0
 
 Arquivos preservados antes do reparo. São uma cópia parcial do sistema encontrado, sem imagens vazias, tabelas GPT, partições pessoais, identificadores de rede ou configuração anterior do tablet. Não são uma ROM de fábrica da placa B.1 e não incluem instalador. A gravação em conjunto não foi testada. Quem busca apenas a correção da tela precisa somente do pacote de reparo.
 
