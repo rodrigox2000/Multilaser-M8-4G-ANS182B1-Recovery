@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multilaser M8 4G · Recuperação da ANS182B.1 com tela P21WX</title>
+<meta name="description" content="Reparo documentado do tablet ML-SO0AB com a partição csci vazia. Imagem de 1 MiB, diagnóstico, verificador local e guia técnico em português.">
+<style>
+:root{--ink:#102937;--bg:#f5f7f5;--green:#006b58;--mint:#c5f6e7;--ln:#ccd8d7;--sub:#425e6b;--mono:Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:17px/1.62 'Segoe UI',system-ui,sans-serif}html{scroll-behavior:smooth;scroll-padding-top:24px}a{color:var(--green);text-underline-offset:4px}a:hover{color:#003e36}button,a,input{touch-action:manipulation}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb7600;outline-offset:4px}.wrap{width:min(1160px,90%);margin:auto}nav,.brand,.links,.actions,.row,.meta{display:flex;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;min-height:82px;gap:14px;border-bottom:1px solid var(--ln)}nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}.brand{font-size:18px;letter-spacing:-.4px;gap:10px}.links{gap:27px}.links a:hover{text-decoration:underline}header{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:5%;padding:65px 0 54px}.art svg{display:block;width:100%;height:auto}.eyebrow,.sectionno{color:var(--green);font:700 13px/1.35 var(--mono);letter-spacing:.095em;text-transform:uppercase}.eyebrow{display:flex;gap:10px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,4.65vw,66px);letter-spacing:-.057em;font-weight:710;line-height:1.055;margin:20px 0}p{color:var(--sub)}header p{font-size:19px;max-width:54ch}b,strong{color:var(--ink)}.actions{gap:16px 23px;margin-top:26px}.btn{border:1px solid var(--green);color:white;background:var(--green);font-size:16px;line-height:1.3;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:8px;font-weight:650;text-decoration:none;transition:.15s}.btn:hover{background:#004d3f;color:white}.btn.light{color:var(--green);background:white;border-color:var(--ln)}.btn.light:hover{background:#e5f8f1;border-color:var(--green)}.txt{font-size:16px;font-weight:650}.meta{margin-top:19px;gap:9px;font-size:14px;color:var(--sub)}.meta svg{color:var(--green)}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:10px;border:solid var(--ln);border-width:1px 0;padding:21px 0}.facts div+div{border-left:1px solid var(--ln);padding-left:32px}.facts span{display:block;font-size:14px;color:var(--sub)}.facts b{display:block;font:700 18px/1.4 var(--mono);margin-top:5px}
+section{padding:60px 0;border-bottom:1px solid var(--ln)}h2{font-size:clamp(27px,3vw,39px);line-height:1.16;letter-spacing:-.037em;margin:10px 0 20px}h3{font-size:21px;line-height:1.27;letter-spacing:-.023em;margin:20px 0 8px}.split{display:grid;grid-template-columns: .86fr 1.14fr;gap:7%}.notice{margin:19px 0 0;padding:12px 15px;background:#fff4d9;border-left:3px solid #d39929;font-size:15px;color:#65460e}.notice b{color:inherit}.checks{padding:0;margin:0;list-style:none;counter-reset:check}.checks li{position:relative;padding:16px 0 16px 52px;border-top:1px solid var(--ln);color:var(--sub);counter-increment:check}.checks li:before{content:'0' counter(check);font:700 15px var(--mono);color:var(--green);position:absolute;top:22px;left:6px}.checks b{display:block;line-height:1.5}.checks li:last-child{padding-bottom:0}.checks li:first-child{border:0;padding-top:0}.checks li:first-child:before{top:6px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}.paper{border:1px solid var(--ln);border-radius:15px;padding:26px;background:white;min-width:0}.paper h3{margin:0 0 10px}.row{gap:12px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--ln)}.row a{font-weight:650}.row span{font-size:14px;color:var(--sub)}.hash{font:14px/1.5 var(--mono);overflow-wrap:anywhere;border-radius:6px;padding:12px;margin:17px 0 12px;background:var(--bg)}.small{font-size:14px;color:var(--sub)}.filepick{border:1.5px dashed #80ab9c;background:#f1fbf7;border-radius:9px;min-height:126px;width:100%;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green);gap:7px;margin:18px 0}.filepick:hover,.drag{background:var(--mint)}.filepick b{color:inherit}.result{display:block;font-size:15px;color:var(--sub);overflow-wrap:anywhere}.result.good{color:var(--green)}.result.bad{color:#973518}.copy{background:transparent;padding:4px 0;color:var(--green);font-size:15px;border:0;font-weight:650;text-decoration:underline;text-underline-offset:4px}.reference{margin-top:22px;max-width:83ch}.reference a{font-weight:600}
+details{background:white;border:1px solid var(--ln);border-radius:10px;margin:12px 0}summary{padding:18px 54px 18px 23px;display:block;position:relative;cursor:pointer;font-size:19px;line-height:1.4;font-weight:640;letter-spacing:-.015em}summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:20px;top:14px;font:normal 28px var(--mono);color:var(--green)}details[open] summary:after{content:'−'}details[open] summary{color:var(--green)}article{max-width:92ch;padding:0 24px 25px;overflow-wrap:anywhere}article p{margin:0 0 13px}article p:last-child{margin-bottom:0}li{margin-bottom:8px;color:var(--sub)}ol,ul{padding-left:24px}article h3{margin:21px 0 10px;font-size:18px}article h3:first-child{margin-top:0}code{font-family:var(--mono);font-size:.91em;background:#eaf0ee;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ink);padding:18px;border-radius:8px;color:#dcf8f0;line-height:1.6;font-size:15px;tab-size:3}pre code{padding:0;background:none}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #dce4e3;vertical-align:top}th{background:#eff4f2}blockquote{margin:12px 0;padding-left:14px;border-left:2px solid var(--ln)}footer{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:30px 0 45px;font-size:14px;color:var(--sub)}.skip{position:absolute;top:-80px;left:15px;padding:10px;background:white}.skip:focus{top:12px}main{min-width:0}
+@media(max-width:910px){header{gap:24px}h1{font-size:clamp(36px,4.8vw,44px)}header p{font-size:17px}.facts div+div{padding-left:18px}.facts b{font-size:16px}.split{gap:4%}.paper{padding:20px}}
+@media(max-width:760px){nav{padding:18px 0;min-height:64px}.links{gap:16px}.links a{font-size:14px}header,.split,.files{grid-template-columns:1fr;gap:25px}header{padding:36px 0 30px}.art{max-width:520px;width:100%;margin:auto}h1{font-size:clamp(34px,8.9vw,54px)}.facts{grid-template-columns:1fr 1fr;gap:20px 8px}.facts div:nth-child(3){border:0;padding-left:0}.facts span{font-size:13px}.facts b{font-size:15px}.actions{gap:13px}.btn,.txt{font-size:15px}.btn{padding:11px 15px}section{padding:38px 0}.checks li{padding-left:39px}.checks li:before{left:0}.paper{padding:19px}.files{gap:14px}article{padding:0 16px 20px;font-size:16px}th,td{padding:8px 6px;font-size:14px}summary{padding:16px 42px 16px 16px;font-size:17px}summary:after{top:11px;right:14px}.eyebrow{font-size:12px}pre{font-size:13px;padding:12px}.brand{font-size:17px}}
+@media(max-width:500px){.links{width:100%;justify-content:space-between}.wrap{width:90%}.facts div+div{padding-left:13px}.meta{align-items:flex-start}.meta svg{flex-shrink:0;margin-top:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.links,.actions,.filepick,.copy,#verificador,footer,.skip{display:none}header,.split,.files{display:block}.art{width:45%}section,header{padding:16px 0}body{background:white;font-size:11pt}details{border:0}article{max-width:none}pre{color:var(--ink);background:white}h3,summary{break-after:avoid}}
+.reference{max-width:none;margin:26px 0 0;border-top:1px solid var(--ln);padding:26px 0 0}.reference h3{font-size:22px}.reference li{overflow-wrap:anywhere}.reference ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.reference li{background:#e9f0ee;padding:16px 22px;border-radius:10px;font-size:15px;line-height:1.65}.reference li a{display:block;font-size:16px}.reference li code{padding:0}.reference li::first-line{color:var(--green)}.guide-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:20px}.guide-head p{max-width:72ch}.reference li .hashlabel{font-size:13px}.facts b{overflow-wrap:anywhere}
+@media(max-width:760px){.reference ul{grid-template-columns:1fr;gap:6px}.facts div:nth-child(3){padding-left:0}.wrap{max-width:100%}.links{row-gap:8px}.reference li{padding:16px}.links a{font-size:13px}.guide-head .copy{align-self:flex-start}.files,.paper,header>div{min-width:0}.row{gap:6px}}
+</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<div class="wrap">
+<nav aria-label="Navegação principal">
+<a href="#inicio" class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006b58"/><rect x="7" y="6" width="18" height="20" rx="3" stroke="white" stroke-width="2"/><path d="m11.5 16 3 3 6-6" stroke="#9cf9d8" stroke-width="2.5" stroke-linecap="round"/></svg> M8 4G <span style="font-weight:400;color:#57707b">/ Reparo</span></a>
+<div class="links"><a href="#compatibilidade">Diagnóstico</a><a href="#arquivos">Reparo</a><a href="#firmware">Firmware</a><a href="#guia">Tutorial</a></div>
+</nav>
+<main id="principal">
+<header><div>
+<div class="eyebrow"><span class="dot"></span>Relato de reparo · ML-SO0AB</div>
+<h1>Recuperação do<br>Multilaser M8 4G</h1>
+<p>O tablet voltou a ligar após a restauração de <b>1 MiB</b> na partição <code>csci</code>. A instalação do Android foi preservada.</p>
+<div class="actions"><a class="btn" href="M8-P21WX-reparo.zip" download="M8-P21WX-reparo.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar pacote de reparo</a><a class="txt" href="#guia">Ler o tutorial ↓</a></div>
+<div class="meta">Testado em uma unidade com placa B.1 e painel P21WX.</div>
+</div><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none" role="img" aria-labelledby="titulo">
+<title id="titulo">Esquema ilustrativo de um tablet de 8 polegadas com o painel P21WX destacado</title>
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#98cede" stroke-opacity=".12"/><circle r="1" fill="#72bdd1" opacity=".25"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#6de6d3" opacity=".3"/></pattern>
+<linearGradient id="glass" x2=".95" y2=".8"><stop stop-color="#264958"/><stop offset="1" stop-color="#0f2733"/></linearGradient>
+<linearGradient id="back" x2="1" y2="1"><stop stop-color="#214251"/><stop offset="1" stop-color="#102a3b"/></linearGradient>
+</defs>
+<rect width="560" height="400" rx="22" fill="#102937"/><rect width="560" height="400" rx="22" fill="url(#grid)"/>
+<g stroke="#7297a6"><path d="M22 33V22H33M538 33V22H527M22 367V378H33M538 367V378H527"/></g>
+<g font-family="Consolas,monospace" font-size="11" letter-spacing="1.3" fill="#a0becb"><text x="38" y="42">01 / PAINEL</text><text x="522" y="368" text-anchor="end">ESQUEMA ILUSTRATIVO</text></g>
+<g transform="matrix(.85 .31 -.65 .54 255 111)" stroke-linejoin="round">
+<rect x="2" y="13" width="300" height="276" rx="24" fill="#081e2a" stroke="#7ba3af" stroke-width="1.6"/>
+<rect width="300" height="276" rx="24" stroke="#bcdae3" stroke-width="1.9" fill="url(#back)"/>
+<g stroke="#83b1bf" stroke-width="1.4">
+<rect x="10" y="10" width="280" height="256" rx="16"/>
+<path d="M22 77H278V228H237V252H22Z" fill="#294758"/>
+<path d="M22 58H216V23H22Z M226 22H276V57H226Z" fill="url(#hatch)"/>
+<path d="M58 79L74 63H112L136 40H165 M61 82L81 67H115L139 44H165 M67 85L88 71H118L142 48H165"/>
+<path d="M260 58V87L232 115V184L205 214V253H186V212L216 180V110L242 84V58" fill="#365c65"/>
+<path d="M38 91H180V232H38Z M44 97H174V226H44Z" fill="#173444"/>
+<path d="M94 165H124M109 150V180M100 200H119"/>
+<rect x="238" y="234" width="37" height="17" rx="3"/>
+</g>
+</g>
+<g stroke="#8dc5d6" stroke-dasharray="3 6" opacity=".65"><path d="M93 162V271M337 254V359M492 120V221M252 36V114"/></g>
+<g transform="matrix(.85 .31 -.65 .54 255 33)" stroke-linejoin="round">
+<rect y="10" width="300" height="276" rx="24" fill="#193b49" stroke="#d2e5e9" stroke-width="2"/>
+<rect width="300" height="276" rx="24" fill="#0b202b" stroke="#e1f2f6" stroke-width="2.4"/>
+<rect x="18" y="21" width="264" height="234" rx="6" fill="url(#glass)" stroke="#67f3ce" stroke-width="2.5"/>
+<path d="M29 58V33H55M272 58V33H247M29 220V243H55M272 220V243H247" stroke="#67f3ce" stroke-width="2"/>
+<circle cx="150" cy="11" r="3.2" stroke="#bcd8dd" stroke-width="1.8"/>
+<path d="M46 116V79H81M46 190V211H90M249 112V79H218M249 186V211H214" stroke="#5890a0"/>
+<path d="M120 142L143 165 184 119" stroke="#6cf1cf" stroke-width="10" stroke-linecap="round"/>
+<circle cx="151" cy="141" r="52" stroke="#6cf1cf" stroke-width="1.4"/>
+<circle cx="151" cy="141" r="59" stroke="#6cf1cf" stroke-dasharray="1 7" stroke-width="2.3"/>
+</g>
+<path d="M344 144L407 66H523" stroke="#6cf1cf" stroke-width="1.4"/><circle cx="344" cy="144" r="4" fill="#6cf1cf"/>
+<path d="M151 252L98 315H39" stroke="#6cf1cf" stroke-width="1.4"/><circle cx="151" cy="252" r="4" fill="#6cf1cf"/>
+<g font-family="Consolas,monospace" fill="#89f7db" font-size="16" font-weight="bold"><text x="522" y="56" text-anchor="end">P21WX-M30</text><text x="38" y="337">ANS182B.1</text></g>
+</svg>
+</div></header>
+<div class="facts"><div><span>Revisão da placa</span><b>ANS182B.1</b></div><div><span>Marcação da tela</span><b>P21WX-M30</b></div><div><span>Plataforma</span><b>MT6765</b></div><div><span>Memória eMMC</span><b>RX1BMB · 32 GB</b></div></div>
+<section id="compatibilidade" class="split"><div><div class="sectionno">01 / Diagnóstico</div><h2>Quando este reparo se aplica?</h2>
+<p>Nesta unidade, a tela ficou apagada após a tentativa de instalar o sistema da revisão B.3. O Windows ainda reconhecia o tablet por USB.</p>
+<div class="notice"><b>Se a sua csci contém dados, pare.</b> Guarde uma cópia integral e investigue outra causa. Esta imagem contém apenas quatro campos de configuração.</div></div>
+<ol class="checks"><li><b>Confira a placa e a tela.</b>O código P21WX correspondeu a um único driver presente no carregador de inicialização desta unidade.</li><li><b>Verifique a partição inteira.</b>As leituras mostraram 1.048.576 bytes zerados. Os sete registros de partida terminavam na preparação da configuração.</li><li><b>Preserve o que já funciona.</b>O Android passou nos testes de integridade. A intervenção ficou restrita à <code>csci</code>, sem formatação.</li></ol>
+</section>
+<section id="arquivos"><div class="sectionno">02 / Downloads</div><h2>Arquivos do reparo</h2>
+<p>A imagem binária contém 150 bytes de texto, seguidos de zeros até completar 1 MiB. O arquivo de texto serve para inspeção.</p>
+<div class="files"><div class="paper"><h3>Configuração aplicada</h3>
+<div class="row"><a href="csci_minima.bin" download>csci_minima.bin ↓</a><span>1 MiB</span></div>
+<div class="row"><a href="csci_minima.txt" download>csci_minima.txt ↓</a><span>150 bytes</span></div>
+<div class="row"><a href="SHA256SUMS.txt" download>SHA256SUMS.txt ↓</a><span>Integridade</span></div>
+<div class="row"><a href="M8-P21WX-reparo.zip" download>Pacote com o guia ↓</a><span>ZIP</span></div>
+<div class="hash" id="digest">ac4a738f0985159dd11c34c44cfe69eb44c7e68a7f94ac1292d28c2fcdd215f1</div><button class="copy" id="copiar" type="button">Copiar SHA-256 da imagem</button></div>
+<div class="paper" id="verificador"><h3>Conferir a imagem baixada</h3><p>Selecione o arquivo <code>.bin</code>. A comparação acontece neste navegador, sem enviar o conteúdo.</p>
+<button class="filepick" type="button" id="box"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#006b58" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12l8 8v18H6zM18 3v8h8M11 19l4 4 6-7"/></svg><b>Escolher arquivo .bin</b><span class="small">ou arrastar o arquivo para cá</span></button>
+<input id="file" type="file" hidden accept=".bin"><output class="result" id="feedback" aria-live="polite">O teste confere o tamanho e o SHA-256. A compatibilidade da tela precisa ser verificada à parte.</output>
+<noscript>Ative o JavaScript para usar o verificador ou confira o SHA-256 pelo PowerShell conforme o guia.</noscript></div></div>
+<article id="firmware" class="reference"><h3>Imagens de referência da revisão B.3</h3>
+<p>Arquivos preservados antes do reparo. São uma cópia parcial do sistema encontrado, sem imagens vazias, tabelas GPT, partições pessoais, identificadores de rede ou configuração anterior do tablet. Não são uma ROM de fábrica da placa B.1 e não incluem instalador. A gravação em conjunto não foi testada. Quem busca apenas a correção da tela precisa somente do pacote de reparo.</p>
+<ul>
+<li>
+<p><a href="https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.0.0/ML-SO0AB-sistema-B3.zip">Android 13 · partição super · 2 089,9 MB</a><span class="hashlabel">SHA-256</span><br><code>2f02d29e67f511468b8d178abef912f2715007989a4c438ef77bb9b60a839b03</code></p>
+</li>
+<li>
+<p><a href="https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.0.0/ML-SO0AB-inicializacao-B3.zip">Inicialização e firmware do modem · 68,0 MB</a><span class="hashlabel">SHA-256</span><br><code>34ff1cac40d7c8a6a4b56a587bce354d99672a7ec9cc9fb5ca182c0a6f00145a</code></p>
+</li>
+</ul>
+<p><a href="https://www.reddit.com/r/AssistenciaTecnica/comments/1vy11xz/resolvido_hard_brick_no_multilaser_m8_4g_mlso0ab/">Discussão da comunidade sobre a versão B.3</a>.</p></article>
+</section>
+<section id="guia"><div class="sectionno">03 / Procedimento</div><h2>Guia técnico de recuperação</h2>
+<div class="guide-head"><p>Do diagnóstico ao teste final em dez etapas. Os endereços registrados valem somente para o aparelho deste relato.</p><button class="copy" id="abrir" type="button" hidden>Expandir guia</button></div>
+<details open><summary>O que identifica a unidade</summary><article><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidência do reparo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>Multilaser M8 4G · ML-SO0AB</td>
+</tr>
+<tr>
+<td>Placa</td>
+<td>ANS182B.1, conforme identificação do proprietário</td>
+</tr>
+<tr>
+<td>Marcação parcial da tela</td>
+<td><code>P21WX-M30</code></td>
+</tr>
+<tr>
+<td>Driver encontrado em <code>lk_a</code></td>
+<td><code>m867y_jd9365da_jl_m80n013p21wx_wxga</code></td>
+</tr>
+<tr>
+<td>Plataforma</td>
+<td>MediaTek MT6765, código de hardware <code>0x0766</code></td>
+</tr>
+<tr>
+<td>Armazenamento</td>
+<td>eMMC RX1BMB, setores lógicos de 512 bytes</td>
+</tr>
+<tr>
+<td>Sistema que já estava gravado</td>
+<td>Android 13 · <code>SO0AB_GOV.V2_20260206</code></td>
+</tr>
+<tr>
+<td>Interfaces USB observadas</td>
+<td>BootROM <code>0E8D:0003</code> e PreLoader <code>0E8D:2000</code></td>
+</tr>
+</tbody>
+</table>
+<p>O <a href="https://multilasersync.com.br/tablet-m8-4g.html">catálogo do Multilaser Sync</a> lista várias versões do M8 4G. Na data do reparo, o código ML-SO0AB não aparecia entre elas. Confira a identificação física da placa e da tela. O nome exibido pelo Android pode vir de uma gravação anterior.</p></article></details><details><summary>Como se chegou ao diagnóstico</summary><article><ol>
+<li><strong>Comunicação USB.</strong> O Windows detectou a interface PreLoader por alguns segundos. O driver MediaTek VCOM permitiu a leitura pelo SP Flash Tool. Nesta unidade, bastou conectar o USB sem apertar botões. A porta COM é atribuída pelo computador.</li>
+<li><strong>Estado do Android.</strong> As verificações do <a href="https://android.googlesource.com/platform/external/avb/+/refs/heads/main/README.md">Android Verified Boot</a> passaram para <code>boot</code>, <code>dtbo</code>, <code>product</code>, <code>system</code> e <code>vendor</code>. As chaves incorporadas às imagens permitiram verificar a consistência interna. A compatibilidade com a placa depende de outra análise. O conjunto A estava selecionado e o B não tinha uma segunda instalação inicializável.</li>
+<li><strong>Registros de partida.</strong> Os sete registros disponíveis em <code>expdb</code> terminavam na reserva de memória identificada por <code>csci_get_load_addr</code>. Essa linha indicava onde investigar. A leitura da partição revelou 1.048.576 bytes iguais a zero, sem nenhum parâmetro de hardware.</li>
+<li><strong>Comparação com a B.3.</strong> O pacote comunitário consultado continha <code>csci.bin</code>, mas o arquivo de instalação, chamado <em>scatter</em>, indicava <code>file_name: NONE</code> e <code>is_download: false</code> para essa partição. Uma formatação seguida de gravação com essa seleção poderia deixá-la vazia. O histórico disponível não permite afirmar que essa foi a sequência usada.</li>
+<li><strong>Identificação da tela.</strong> A sequência <code>P21WX</code> visível na tela correspondia a uma única opção entre os drivers presentes em <code>lk_a</code>. A lista de painéis da configuração comunitária também identificava essa opção como uma tela de 8 polegadas. O painel selecionado por padrão naquela cópia era outro.</li>
+</ol></article></details><details><summary>O que há no arquivo</summary><article><p>O <a href="csci_minima.txt">texto de referência</a> tem 150 bytes. A <a href="csci_minima.bin">imagem gravada</a> contém esse texto no início, seguido de bytes zero até completar 1 MiB. O texto abaixo mostra os quatro campos. Para comparar os bytes, use os arquivos originais, pois um editor pode alterar as tabulações e as quebras de linha.</p>
+<pre><code class="language-text">csci.start
+uart.print.enable   0
+ro.weibu.brightness.disable_gamma   1
+lcm.driver.name m867y_jd9365da_jl_m80n013p21wx_wxga
+lk_lcm_brightness   100
+csci.end
+</code></pre>
+<p>O campo <code>lcm.driver.name</code> seleciona um driver já presente no carregador de inicialização. A imagem não instala um driver novo. Os demais campos registram as opções de saída pela interface serial e de brilho usadas no teste.</p>
+<p><strong>Por que não copiar toda a configuração da B.3?</strong> O parâmetro <code>battery_cv</code> da cópia comunitária especificava 4,35 V. Nas árvores de dispositivos lidas em <code>boot_a</code> e <code>lk_a</code>, o valor era 4,20 V. Não havia confirmação do limite de carga da bateria instalada. O arquivo mínimo deixa de fora parâmetros de bateria, carregamento, temperatura, câmeras, toque e sensores. Esses valores são observações do diagnóstico e não recomendações de ajuste.</p></article></details><details><summary>1. Prepare a bancada e identifique a porta USB</summary><article><p>O reparo usou o <strong>MediaTek SP Flash Tool v5.2216.00</strong>, fornecido no pacote Multilaser Sync, em um PC com Windows 10 de 64 bits. O programa foi executado em modo de console com o esquema XML 2.0. Os campos abaixo identificam as operações reais. Os nomes e a disponibilidade dos controles gráficos variam entre versões. A seção “Como usar os arquivos do pacote” reúne os comandos dos verificadores opcionais para as etapas 3, 5, 7 e 9.</p>
+<ol>
+<li>Extraia o pacote deste projeto em uma pasta. Mantenha a imagem do projeto, a cópia original do tablet e a releitura posterior em locais separados. Em cada operação, confira se o destino é um arquivo novo.</li>
+<li>Feche os programas que possam usar a porta do tablet. Abra o <strong>Gerenciador de Dispositivos</strong> do Windows e observe <strong>Portas (COM e LPT)</strong> e <strong>Outros dispositivos</strong>. Use cabo de dados em porta USB direta.</li>
+<li>Com o tablet desligado, conecte o cabo sem apertar botões. Na unidade testada, o modo PreLoader apareceu por poucos segundos. Em <strong>Propriedades → Detalhes → IDs de Hardware</strong>, procure <code>VID_0E8D&amp;PID_2000</code>. O identificador <code>VID_0E8D&amp;PID_0003</code> indica outro modo, BootROM.</li>
+<li>Se aparecer <code>MT65xx Preloader</code> sem porta COM, verifique o driver. No caso documentado, o <strong>MediaTek PreLoader USB VCOM (Android) 3.0.1504.0</strong> do <a href="https://www.catalog.update.microsoft.com/Search.aspx?q=USB%5CVID_0E8D%26PID_2000">Catálogo do Microsoft Update</a> resolveu a detecção. Confira o ID, a compatibilidade com o Windows e a assinatura do pacote. Anote a porta que o seu Windows atribuir.</li>
+<li>Desconecte o cabo antes de preparar a próxima leitura. A porta pode desaparecer normalmente enquanto o aparelho procura um programa de comunicação. Quedas durante a transferência exigem diagnóstico antes de qualquer gravação.</li>
+</ol>
+<p>Neste caso, a bateria já estava desconectada. A bancada utilizou alimentação USB e a opção <code>WithoutBattery</code>. Essa descrição registra a condição do ensaio. Não é preciso abrir o tablet ou alterar a alimentação para imitar o teste. Se a alimentação não estiver estável, interrompa a preparação.</p></article></details><details><summary>2. Prepare o SP Flash Tool apenas para leitura</summary><article><p>Abra uma sessão nova e confira os campos antes de conectar o tablet. O <em>Download Agent</em> (DA) é o componente que comunica a ferramenta com a memória. O arquivo <em>scatter</em> descreve a plataforma e as regiões de armazenamento.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Configuração observada no reparo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plataforma e armazenamento</td>
+<td><code>MT6765</code> e <code>EMMC</code></td>
+</tr>
+<tr>
+<td>Download Agent</td>
+<td><code>MTK_AllInOne_DA.bin</code> do mesmo pacote da ferramenta</td>
+</tr>
+<tr>
+<td>Scatter</td>
+<td>Descrição mínima de diagnóstico para MT6765 e eMMC, sem imagens habilitadas</td>
+</tr>
+<tr>
+<td>Conexão</td>
+<td><code>BromUSB</code>, porta PreLoader detectada, <code>high-speed</code> desativado</td>
+</tr>
+<tr>
+<td>Verificação de transferência</td>
+<td><code>checksum-level</code> definido como <code>usb</code></td>
+</tr>
+<tr>
+<td>Operação inicial</td>
+<td><code>Readback</code>, leitura física</td>
+</tr>
+</tbody>
+</table>
+<p>No arquivo de diagnóstico MT6765_Android_scatter.txt, incluído no ZIP de reparo, as entradas <code>preloader</code> e <code>pgpt</code> estavam desativadas, com <code>file_name: NONE</code> e <code>is_download: false</code>. O endereço da <code>csci</code> viria da leitura da própria memória. Não carregue uma lista de gravação de outra revisão. Caso não tenha a ferramenta, o DA e uma descrição compatível com a plataforma, pare nesta etapa.</p>
+<p>Na interface gráfica da família v5, abra <strong>Readback</strong> e use <strong>Add</strong> para criar uma leitura. Clique duas vezes na linha, escolha onde salvar o arquivo e configure <strong>Region</strong>, <strong>Start Address</strong> e <strong>Length</strong>. Selecione a base hexadecimal para valores com prefixo <code>0x</code>. Confira a linha, inicie <strong>Read Back</strong> e só então conecte o aparelho desligado. Espere o término antes de retirar o cabo. Repita esse processo para cada leitura solicitada abaixo.</p></article></details><details><summary>3. Leia e confira as duas tabelas GPT</summary><article><ol>
+<li>Consulte a capacidade da região <code>EMMC_USER</code> e o tamanho do setor lógico reportados pela ferramenta. A capacidade nominal impressa na caixa não tem a precisão necessária.</li>
+<li>Leia o início da região <code>EMMC_USER</code> a partir do byte zero. Nesta unidade, <code>0x8000</code> bytes cobriram o cabeçalho e todas as entradas da GPT primária. Salve em <code>gpt_principal.bin</code>.</li>
+<li>Com um leitor de GPT em modo de inspeção, confira a assinatura <code>EFI PART</code>, a posição da tabela, a quantidade de entradas e o tamanho de cada uma. Se o trecho inicial não contiver todas as entradas, amplie a leitura. Não aceite correções automáticas.</li>
+<li>Localize o cabeçalho de reserva pelo LBA alternativo indicado no cabeçalho primário. Confira se ele corresponde ao último setor lógico da região. Leia o trecho final que contém a tabela de reserva e seu cabeçalho. Nesta unidade, a leitura começou em <code>capacidade de EMMC_USER − 0x8000</code> e abrangeu os últimos 32 KiB. Salve em <code>gpt_reserva.bin</code>.</li>
+<li>Verifique o CRC32 de cada cabeçalho e de cada conjunto de entradas. Os cabeçalhos têm posições de origem e reserva invertidas, portanto os dois arquivos completos podem ter hashes diferentes. As entradas devem concordar em nomes, setores iniciais e finais.</li>
+</ol></article></details><details><summary>4. Calcule o intervalo da csci e confira as vizinhas</summary><article><p>Leia a <a href="https://uefi.org/specs/UEFI/2.11/05_GUID_Partition_Table_Format.html">tabela de partições GPT</a> da própria eMMC. Compare as entradas principal e reserva, confira os CRCs e verifique se o intervalo de <code>csci</code> fica dentro da área de usuário e não se sobrepõe às partições vizinhas. O LBA é o número do setor lógico. O setor final faz parte da partição.</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Somente na unidade deste relato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Região física</td>
+<td><code>EMMC_USER</code></td>
+</tr>
+<tr>
+<td>Primeiro e último setores da <code>csci</code></td>
+<td>649.216 a 651.263</td>
+</tr>
+<tr>
+<td>Início em bytes</td>
+<td><code>0x13D00000</code></td>
+</tr>
+<tr>
+<td>Comprimento</td>
+<td><code>0x100000</code> = 1.048.576 bytes</td>
+</tr>
+<tr>
+<td>Primeiro byte da partição seguinte, <code>logo</code></td>
+<td><code>0x13E00000</code></td>
+</tr>
+</tbody>
+</table>
+<p>Calcule o início multiplicando o primeiro LBA pelo tamanho do setor. Para obter o comprimento, multiplique a quantidade de setores, <code>último LBA − primeiro LBA + 1</code>, pelo tamanho do setor. Se a ferramenta pedir um comprimento, não informe o endereço final. <strong>Nunca reutilize os endereços da tabela sem medir a unidade em reparo.</strong></p>
+<p>Nesta unidade, a conta foi <code>(651263 − 649216 + 1) × 512 = 1048576</code> bytes. A entrada anterior, <code>nvram</code>, terminava no setor 649.215. A seguinte, <code>logo</code>, começava no setor 651.264. O primeiro byte depois da <code>csci</code> coincidiu exatamente com o início de <code>logo</code>.</p>
+<p>As duas tabelas continham as mesmas 49 entradas em uso. A entrada distante <code>flashinfo</code> apresentava uma inconsistência de limites. O intervalo da <code>csci</code> foi verificado separadamente. A GPT permaneceu intacta. Se houver qualquer dúvida sobre a região de destino, pare antes de gravar.</p></article></details><details><summary>5. Preserve a configuração e confirme que está zerada</summary><article><ol>
+<li>Em <strong>Readback</strong>, selecione <code>EMMC_USER</code>, informe o início e o comprimento calculados para a <code>csci</code> e salve a leitura como <code>csci_antes.bin</code>. Faça uma segunda leitura independente e salve como <code>csci_conferencia.bin</code>.</li>
+<li>Preserve uma cópia em separado. Guarde também as duas GPTs, as regiões físicas de inicialização e os dados necessários à recuperação. No ensaio, as regiões <code>EMMC_BOOT_1</code> e <code>EMMC_BOOT_2</code> tinham 4 MiB cada. Essas duas áreas têm endereçamento próprio. O destino da correção fica em <code>EMMC_USER</code>.</li>
+<li>Abra o PowerShell na pasta com as duas leituras e confira os arquivos locais. O trecho abaixo verifica o tamanho, confirma que as leituras são iguais pelo SHA-256 e procura um byte diferente de zero em toda a primeira leitura.</li>
+</ol>
+<pre><code class="language-powershell">$a = Get-Item -LiteralPath '.\csci_antes.bin' -ErrorAction Stop
+$b = Get-Item -LiteralPath '.\csci_conferencia.bin' -ErrorAction Stop
+if ($a.Length -ne 1048576 -or $b.Length -ne 1048576) {
+    throw 'O tamanho diverge do caso documentado.'
+}
+$hashA = (Get-FileHash -LiteralPath $a.FullName -Algorithm SHA256).Hash
+$hashB = (Get-FileHash -LiteralPath $b.FullName -Algorithm SHA256).Hash
+if ($hashA -ne $hashB) { throw 'As leituras divergiram.' }
+$bytes = [System.IO.File]::ReadAllBytes($a.FullName)
+foreach ($byte in $bytes) {
+    if ($byte -ne 0) { throw 'A partição contém dados. Preserve a cópia e pare.' }
+}
+$hashA
+</code></pre>
+<p>Para uma imagem de 1 MiB completamente zerada, o SHA-256 esperado é <code>30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58</code>. Se houver qualquer conteúdo, preserve-o e interrompa este roteiro. Mesmo uma área vazia exige conferir a posição, o painel e a integridade do restante do sistema.</p></article></details><details><summary>6. Confirme o painel e o suporte no carregador de inicialização</summary><article><p>Em <strong>Readback</strong>, leia a partição do carregador ativo usando os limites da GPT. Nesta unidade, a partição era <code>lk_a</code>. Em um visualizador de binários, procure a sequência ASCII <code>p21wx</code> e confira o nome completo do driver. A ocorrência encontrada aqui foi <code>m867y_jd9365da_jl_m80n013p21wx_wxga</code>.</p>
+<p>Compare o nome com a marcação física da tela ou com documentação da peça. O carregador desta unidade continha várias opções. A presença de uma delas no arquivo, isoladamente, não identifica a tela instalada. Se o código estiver ilegível ou houver mais de uma opção plausível, preserve o backup e procure confirmação técnica.</p></article></details><details><summary>7. Valide a imagem de reparo no computador</summary><article><p>No PowerShell, abra a pasta do projeto e confira o tamanho e o SHA-256 do arquivo. Os comandos abaixo apenas leem arquivos locais.</p>
+<pre><code class="language-powershell">$imagem = '.\csci_minima.bin'
+(Get-Item -LiteralPath $imagem).Length
+(Get-FileHash -LiteralPath $imagem -Algorithm SHA256).Hash.ToLowerInvariant()
+</code></pre>
+<p>O tamanho esperado é <code>1048576</code> e o SHA-256 é <code>ac4a738f0985159dd11c34c44cfe69eb44c7e68a7f94ac1292d28c2fcdd215f1</code>. Se algum valor divergir, descarte essa cópia e confira o <a href="SHA256SUMS.txt">manifesto de integridade</a>.</p></article></details><details><summary>8. Grave exclusivamente a csci confirmada</summary><article><p>Com o backup verificado e alimentação estável, o técnico selecionou a função <em>Write Memory</em> do SP Flash Tool, a região de usuário da eMMC e somente a imagem binária da <code>csci</code>. Conferiu o início e o comprimento em bytes com a leitura anterior. Não houve formatação, troca de conjunto de boot, atualização completa nem gravação da GPT, das regiões BOOT1 e BOOT2 ou do Android.</p>
+<p>Antes de iniciar <strong>Write Memory</strong>, compare os campos da sessão com a leitura que produziu o backup. A tabela documenta os parâmetros do ensaio e o que cada campo representa.</p>
+<table>
+<thead>
+<tr>
+<th>Campo da operação</th>
+<th>O que conferir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input-mode</code></td>
+<td><code>FromFile</code>, com somente <code>csci_minima.bin</code> extraído do pacote</td>
+</tr>
+<tr>
+<td>Região de armazenamento</td>
+<td><code>EMMC_USER</code>. No XML desta versão, correspondeu a <code>part-id="8"</code></td>
+</tr>
+<tr>
+<td><code>addr-mode</code></td>
+<td><code>PhysicalAddress</code>, endereço em bytes relativo ao início da região de usuário</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td>Primeiro byte de <code>csci</code> calculado na etapa 4</td>
+</tr>
+<tr>
+<td><code>input-length</code></td>
+<td>Tamanho exato da partição, igual ao tamanho do arquivo</td>
+</tr>
+<tr>
+<td><code>program-mode</code></td>
+<td><code>PageOnly</code></td>
+</tr>
+<tr>
+<td><code>is_by_sram</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Com o cabo fora, confira o nome do arquivo, a região e os limites pela última vez. O arquivo de texto e o ZIP não são imagens graváveis. Se a ferramenta exigir formatação ou a inclusão de outras imagens, interrompa a operação.</li>
+<li>Inicie a operação seletiva e conecte o tablet desligado da mesma forma que funcionou nas leituras. Durante a transferência, não mova o cabo nem interrompa a alimentação.</li>
+<li>Aguarde o término da sessão. No ensaio, a ferramenta confirmou <code>1048576 / 1048576</code> bytes, <code>STATUS_OK</code> e código de saída zero. Uma barra em 100% por si só não confirma o conteúdo da memória.</li>
+</ol>
+<p>Se a versão disponível não oferecer a operação seletiva com todos os parâmetros necessários, não a substitua por uma opção de atualização ou formatação.</p></article></details><details><summary>9. Releia e teste</summary><article><p>Após a ferramenta concluir a operação, reconecte o aparelho para uma leitura independente da mesma região. Salve a nova leitura em outro arquivo, preservando a cópia anterior. Se o nome escolhido for <code>csci_relida.bin</code>, compare os dois arquivos no computador.</p>
+<pre><code class="language-powershell">$original = Get-FileHash -LiteralPath '.\csci_minima.bin' -Algorithm SHA256
+$relida = Get-FileHash -LiteralPath '.\csci_relida.bin' -Algorithm SHA256
+$original.Hash -eq $relida.Hash
+</code></pre>
+<p>O resultado esperado é <code>True</code>. Neste reparo, a releitura também coincidiu byte por byte. A GPT primária e os primeiros 256 KiB de BOOT1, onde estava o preloader, permaneceram iguais às cópias anteriores.</p>
+<p>Teste a partida, a imagem, o brilho e o toque em toda a tela. Confira Wi-Fi, áudio e câmeras. Reinicie uma vez para confirmar que o resultado persiste. Se a tela continuar apagada, guarde os novos registros e reavalie o diagnóstico. Uma leitura idêntica confirma a gravação, mas não garante que o painel escolhido seja adequado. Evite repetir a gravação às cegas ou experimentar imagens de outras revisões.</p></article></details><details><summary>10. Interprete falhas e decida se é necessário voltar ao backup</summary><article><table>
+<thead>
+<tr>
+<th>Sintoma ou mensagem</th>
+<th>Próxima verificação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nenhuma porta MediaTek aparece</td>
+<td>Teste um cabo de dados conhecido e outra porta USB direta. Verifique a alimentação. Sem detecção, a etapa de gravação não se aplica.</td>
+</tr>
+<tr>
+<td>O PreLoader aparece e some</td>
+<td>Deixe a leitura preparada antes de conectar o cabo e confirme a porta atual. Uma interrupção no meio da leitura pede investigação.</td>
+</tr>
+<tr>
+<td><code>STATUS_SCATTER_HW_CHIP_ID_MISMATCH</code></td>
+<td>Confira a plataforma e a descrição carregada. No ensaio, o campo de plataforma estava vazio na primeira tentativa.</td>
+</tr>
+<tr>
+<td><code>STATUS_PRELOADER_INVALID</code></td>
+<td>No ensaio, a sessão BootROM solicitou um arquivo de inicialização ausente. A leitura pelo PreLoader da própria unidade funcionou. A mensagem sozinha não comprova defeito do preloader.</td>
+</tr>
+<tr>
+<td>Releitura com tamanho ou hash diferente</td>
+<td>Pare, confirme a região e repita apenas a leitura para avaliar a estabilidade. Não formate a eMMC.</td>
+</tr>
+<tr>
+<td>Releitura correta, mas a tela continua preta</td>
+<td>Revise a identificação do painel e os registros de partida. Um defeito da tela ou outra falha de boot exige diagnóstico próprio.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Retorno ao estado anterior.</strong> Se a intervenção provocar uma regressão e houver comunicação confiável, o técnico deve confirmar a identidade da unidade, conferir o SHA-256 do backup original e reler os limites da GPT. Só então pode restaurar exclusivamente <code>csci_antes.bin</code> na mesma região da mesma unidade pelo procedimento seletivo da etapa 8. Na etapa 9, compare a releitura com o backup original. Um backup zerado devolve a condição anterior de falha. Não serve para corrigir outro aparelho. Se o tablet voltou a funcionar, conserve a cópia e encerre a intervenção.</p></article></details><details><summary>Como usar os arquivos do pacote</summary><article><p>Comece pelo ZIP de reparo. Extraia tudo para uma pasta nova. O arquivo <code>csci_minima.bin</code> é o único conteúdo desse pacote que foi gravado no tablet do relato. Os scripts opcionais processam arquivos locais. Nenhum deles se comunica com a porta USB. O programa de manutenção, o driver e o Download Agent não estão incluídos.</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MT6765_Android_scatter.txt</code></td>
+<td>Descrição mínima usada no diagnóstico. As duas entradas estão desabilitadas. Não contém o mapa da sua unidade.</td>
+</tr>
+<tr>
+<td><code>conferir_gpt.py</code></td>
+<td>Compara duas leituras da tabela de partições e mostra a posição observada da <code>csci</code>.</td>
+</tr>
+<tr>
+<td><code>Conferir-Reparo.ps1</code></td>
+<td>Verifica o arquivo do projeto, as duas leituras anteriores e a releitura posterior.</td>
+</tr>
+<tr>
+<td><code>reconstruir_csci.py</code></td>
+<td>Gera no PC uma cópia exata da imagem do reparo a partir do texto publicado.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Etapa 3 · Conferência da tabela.</strong> Com Python 3.9 ou superior, abra a pasta do pacote no terminal. Substitua os caminhos pelos das suas leituras e o número pela capacidade <strong>medida em bytes</strong> da sua região <code>EMMC_USER</code>. O exemplo mostra o valor da unidade de referência.</p>
+<pre><code class="language-powershell">python .\conferir_gpt.py .\gpt_principal.bin .\gpt_reserva.bin --capacidade 31268536320
+</code></pre>
+<p>São aceitos trechos de até 2 MiB cada, com setores de 512 bytes, desde o primeiro byte e até o último setor da região, respectivamente. O código de saída 0 indica que o mapa passou nos testes. O código 1 indica uma inconsistência que exige avaliação técnica. O código 2 indica divergência ou erro de leitura. Na unidade estudada, a entrada invertida de <code>flashinfo</code> gerou o aviso 1. O programa não corrige a GPT. Não prossiga com uma dúvida sobre os limites.</p>
+<p><strong>Etapas 5, 7 e 9 · Conferência dos arquivos.</strong> No PowerShell, rode o primeiro comando para conferir a imagem. O segundo requer duas leituras independentes da configuração anterior. O último só se aplica após uma releitura posterior ao reparo. Ajuste os caminhos para as suas cópias. Se o Windows bloquear o script, use os comandos manuais dessas etapas do tutorial. Não é preciso alterar a política do Windows.</p>
+<pre><code class="language-powershell">.\Conferir-Reparo.ps1
+.\Conferir-Reparo.ps1 -Antes .\csci_antes.bin -SegundaLeitura .\csci_conferencia.bin
+.\Conferir-Reparo.ps1 -Depois .\csci_relida.bin
+</code></pre>
+<p><strong>Para reproduzir a imagem no computador.</strong> O comando a seguir é opcional. Ele exige o arquivo <code>csci_minima.txt</code> original ao lado do script. O programa compara seu SHA-256, completa os 150 bytes com zeros e cria <code>csci_reconstruida.bin</code> em uma pasta que ainda não tenha um arquivo com esse nome. Confira o resultado com o hash da etapa 7. Nenhum tablet é necessário.</p>
+<pre><code class="language-powershell">python .\reconstruir_csci.py
+(Get-FileHash .\csci_reconstruida.bin -Algorithm SHA256).Hash
+</code></pre></article></details><details><summary>O que se sabe sobre a ROM</summary><article><p>A instalação que voltou a iniciar já estava na memória. O reparo acrescentou a configuração do painel. A restauração de uma memória apagada exigiria validar o mapa de partições, a inicialização, a compatibilidade de cada componente e a configuração específica da unidade. Essa restauração completa não foi ensaiada.</p>
+<p>Os dois arquivos de referência da revisão B.3 são independentes. Eles não são partes numeradas de um mesmo ZIP. Para estudar o conjunto, baixe ambos, confira o SHA-256 e extraia cada um em uma pasta separada, mantendo o pacote de reparo em uma terceira pasta. Assim os manifestos com o mesmo nome não se sobrescrevem.</p>
+<ul>
+<li><code>ML-SO0AB-sistema-B3.zip</code> contém <code>super.bin</code> com as partições dinâmicas do Android 13, incluindo <code>system</code>, <code>product</code> e <code>vendor</code>. Para extraí-lo, use um descompactador com suporte a ZIP64 e um volume compatível com arquivos maiores que 4 GB. Reserve ao menos 5,7 GB adicionais.</li>
+<li><code>ML-SO0AB-inicializacao-B3.zip</code> contém 14 imagens com dados, incluindo componentes de partida do conjunto A, o modem e a leitura da região BOOT1. O arquivo <code>preloader.bin</code> é uma leitura bruta dessa região. Não o selecione como atualização de outro tablet.</li>
+</ul>
+<p>Para conferir os dois ZIPs antes de abrir, compare o resultado abaixo com os valores publicados na <a href="https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/tag/v1.0.0">página de downloads</a>.</p>
+<pre><code class="language-powershell">Get-FileHash .\ML-SO0AB-sistema-B3.zip -Algorithm SHA256
+Get-FileHash .\ML-SO0AB-inicializacao-B3.zip -Algorithm SHA256
+</code></pre>
+<p>Em cada pasta extraída há um <code>LEIA-ME.txt</code> e um <code>SHA256SUMS.txt</code> próprio. O manifesto indica o SHA-256 esperado para cada imagem. Para conferir uma delas, use por exemplo <code>Get-FileHash .\super.bin -Algorithm SHA256</code>. Uma divergência exige descartar a cópia e conferir o download.</p>
+<p>Os arquivos de referência não incluem as tabelas da unidade, calibração individual, dados de usuário nem uma seleção automática de gravação. Não concatene as imagens, não formate o dispositivo para instalá-las e não use o arquivo de diagnóstico como instalador. Para o sintoma deste relato, siga somente as etapas de diagnóstico e reparo da <code>csci</code>.</p></article></details><details><summary>Como relatar outro caso</summary><article><p>Informe o modelo, a revisão da placa, a marcação do painel, o tipo de memória, o estado inicial da <code>csci</code> e o resultado do teste. Deixe de fora números de série, IMEI, fotos de etiquetas completas, cópias da memória e registros brutos do aparelho.</p></article></details><details><summary>Fontes e contexto</summary><article><ul>
+<li><a href="https://www.reddit.com/r/AssistenciaTecnica/comments/1wxu84r/procuro_romdump_original_do_multilaser_m8_4g/">Discussão sobre o ML-SO0AB com a placa B.1</a>. A identificação da memória nesta unidade foi confirmada por leitura independente.</li>
+<li><a href="https://www.reddit.com/r/AssistenciaTecnica/comments/1vy11xz/resolvido_hard_brick_no_multilaser_m8_4g_mlso0ab/">Relato da comunidade sobre a placa B.3</a>. Serviu para comparar as imagens e identificar alternativas de tela. O painel padrão do arquivo B.3 era diferente do que funcionou aqui. Não use uma formatação completa como etapa deste reparo.</li>
+<li><a href="https://multilasersync.com.br/tablet-m8-4g.html">Catálogo do M8 4G no Multilaser Sync</a>. Consulte a revisão antes de escolher qualquer software do fabricante.</li>
+<li><a href="https://android.googlesource.com/platform/external/avb/+/refs/heads/main/README.md">Android Verified Boot</a> e <a href="https://uefi.org/specs/UEFI/2.11/05_GUID_Partition_Table_Format.html">estrutura da GPT</a>. Referências técnicas para integridade de imagens e limites das partições.</li>
+</ul></article></details>
+</section>
+</main>
+<footer><span>Projeto independente da comunidade · ML-SO0AB</span><a href="https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery">Projeto no GitHub ↗</a><a href="#inicio">Voltar ao início ↑</a></footer>
+</div>
+<script>
+const $=x=>document.getElementById(x), expected=$('digest').textContent, feedback=$('feedback'), box=$('box');
+let sequence=0;
+function note(text,style=''){feedback.className='result '+style;feedback.textContent=text}
+async function check(f){
+ const id=++sequence;if(!f)return;
+ if(f.size!==1048576){note('Tamanho diferente. A imagem deve conter exatamente 1.048.576 bytes. Não use este arquivo para o reparo.','bad');return}
+ note('Conferindo o arquivo…');
+ try{const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');
+ if(id!==sequence)return;
+ if(hash===expected)note('Imagem conferida. O tamanho e o SHA-256 coincidem com a configuração aplicada.','good');
+ else if(hash==='30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58')note('Arquivo inteiramente zerado. Preserve a cópia anterior. Ela não contém a configuração de reparo.','bad');
+ else note('SHA-256 diferente. Este arquivo não corresponde à imagem publicada. Não o grave.','bad');
+ }catch{note('O navegador não conseguiu verificar a imagem. Use os comandos de conferência no guia.','bad')}}
+box.onclick=()=>$('file').click();$('file').onchange=e=>{check(e.target.files[0]);e.target.value=''};
+box.ondragover=e=>{e.preventDefault();box.classList.add('drag')};box.ondragleave=()=>box.classList.remove('drag');box.ondrop=e=>{e.preventDefault();box.classList.remove('drag');check(e.dataTransfer.files[0])};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(expected);$('copiar').textContent='SHA-256 copiado'}catch{const range=document.createRange();range.selectNodeContents($('digest'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$('copiar').textContent='Texto selecionado. Use Ctrl+C ou o menu Copiar.'}};
+const panels=[...document.querySelectorAll('details')];let prior=[];
+const allOpen=()=>panels.every(p=>p.open),syncToggle=()=>{$('abrir').textContent=allOpen()?'Recolher guia':'Expandir guia'};
+$('abrir').hidden=false;$('abrir').onclick=()=>{const open=!allOpen();panels.forEach(p=>p.open=open);syncToggle()};panels.forEach(p=>p.addEventListener('toggle',syncToggle));
+window.addEventListener('beforeprint',()=>{prior=panels.map(x=>x.open);panels.forEach(x=>x.open=true)});
+window.addEventListener('afterprint',()=>panels.forEach((x,i)=>x.open=prior[i]));
+
+</script>
+</body></html>

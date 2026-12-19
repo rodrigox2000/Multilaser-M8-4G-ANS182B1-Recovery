@@ -2,7 +2,7 @@
 
 **Reparo documentado da partição `csci` para a tela P21WX-M30.** O aparelho voltou a ligar e o proprietário relatou funcionamento normal do sistema depois da gravação de uma única imagem de 1 MiB.
 
-[Baixar o pacote de reparo](M8-P21WX-reparo.zip) · [Ler o guia técnico](guia-reparo.md) · [Conferir a configuração](csci_minima.txt)
+[Abrir a página e conferir a imagem](https://rodrigox2000.github.io/Multilaser-M8-4G-ANS182B1-Recovery/) · [Baixar o pacote de reparo](M8-P21WX-reparo.zip) · [Ler o guia técnico](guia-reparo.md) · [Conferir a configuração](csci_minima.txt)
 
 > [!WARNING]
 > Testado em uma única unidade. A imagem só é pertinente quando a partição `csci` estiver integralmente zerada e a placa, a tela e o driver forem compatíveis. Preserve uma cópia da própria unidade. Se houver dados na partição, não os sobrescreva. A gravação incorreta pode impedir o aparelho de ligar.
@@ -31,7 +31,11 @@ O sufixo P21WX visível no painel correspondia a um único driver presente no ca
 | [M8-P21WX-reparo.zip](M8-P21WX-reparo.zip) | Imagem, texto, guia e somas de verificação reunidos |
 | [csci_minima.bin](csci_minima.bin) | Imagem exata que foi aplicada e relida |
 | [csci_minima.txt](csci_minima.txt) | Quatro campos em texto simples para inspeção |
-| [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 da imagem e do texto |
+| [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 das imagens de configuração, do texto e das ferramentas |
+| [MT6765_Android_scatter.txt](MT6765_Android_scatter.txt) | Descrição de diagnóstico com todas as entradas de gravação desativadas |
+| [conferir_gpt.py](conferir_gpt.py) | Confere o mapa a partir das duas leituras locais da GPT |
+| [Conferir-Reparo.ps1](Conferir-Reparo.ps1) | Compara a imagem e as leituras anterior e posterior |
+| [reconstruir_csci.py](reconstruir_csci.py) | Reproduz no PC o arquivo binário a partir do texto |
 
 O SHA-256 de csci_minima.bin deve ser `ac4a738f0985159dd11c34c44cfe69eb44c7e68a7f94ac1292d28c2fcdd215f1`. Se o valor for diferente, não use o arquivo. Para conferir pelo PowerShell, abra a pasta dos arquivos e execute o comando abaixo.
 
@@ -48,9 +52,15 @@ A configuração seleciona um driver que já existia no aparelho. Não inclui pa
 3. Confira o SHA-256 e siga o [guia técnico](guia-reparo.md) com uma assistência capacitada.
 4. Releia a área após a gravação e compare o resultado. Teste o sistema e a tela.
 
-## Sobre o sistema de referência
+## Imagens de referência da revisão B.3
 
-A versão do Android já presente na unidade coincide com a [cópia comunitária da B.3](https://www.reddit.com/r/AssistenciaTecnica/comments/1vy11xz/resolvido_hard_brick_no_multilaser_m8_4g_mlso0ab/) nas verificações realizadas. O arquivo dessa discussão pertence a outra revisão. Não é uma ROM de fábrica validada para a B.1. O reparo descrito aqui usou apenas a configuração de tela reconstruída.
+Arquivos preservados antes do reparo. São uma cópia parcial do sistema encontrado, sem imagens vazias, tabelas GPT, partições pessoais, identificadores de rede ou configuração anterior do tablet. Não são uma ROM de fábrica da placa B.1 e não incluem instalador. A gravação em conjunto não foi testada. Quem busca apenas a correção da tela precisa somente do pacote de reparo.
+
+- [Android 13 · partição super · 2 089,9 MB](https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.0.0/ML-SO0AB-sistema-B3.zip) · SHA-256 `2f02d29e67f511468b8d178abef912f2715007989a4c438ef77bb9b60a839b03`
+
+- [Inicialização e firmware do modem · 68,0 MB](https://github.com/rodrigox2000/Multilaser-M8-4G-ANS182B1-Recovery/releases/download/v1.0.0/ML-SO0AB-inicializacao-B3.zip) · SHA-256 `34ff1cac40d7c8a6a4b56a587bce354d99672a7ec9cc9fb5ca182c0a6f00145a`
+
+[Discussão da comunidade sobre a versão B.3](https://www.reddit.com/r/AssistenciaTecnica/comments/1vy11xz/resolvido_hard_brick_no_multilaser_m8_4g_mlso0ab/).
 
 ## Contribuições
 

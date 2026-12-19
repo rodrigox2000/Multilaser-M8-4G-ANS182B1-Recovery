@@ -1,4 +1,7 @@
 *.txt text eol=lf
+MT6765_Android_scatter.txt -text
+*.ps1 -text
+*.py -text
 *.md text eol=lf
 *.html text eol=lf
 *.bin binary
